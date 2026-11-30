@@ -40,3 +40,23 @@ target_compile_options(ttc_tests PRIVATE
 )
 
 add_test(NAME ttc_tests COMMAND ttc_tests)
+
+add_executable(sliding_average_tests
+    tests/unit/test_sliding_average.c
+    core/sliding_average.c
+)
+
+target_include_directories(sliding_average_tests PRIVATE
+    core
+)
+
+target_compile_features(sliding_average_tests PRIVATE c_std_11)
+set_target_properties(sliding_average_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(sliding_average_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME sliding_average_tests COMMAND sliding_average_tests)
