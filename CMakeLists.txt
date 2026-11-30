@@ -80,3 +80,23 @@ target_compile_options(alarm_decision_tests PRIVATE
 )
 
 add_test(NAME alarm_decision_tests COMMAND alarm_decision_tests)
+
+add_executable(confidence_fusion_tests
+    tests/unit/test_confidence_fusion.c
+    core/confidence_fusion.c
+)
+
+target_include_directories(confidence_fusion_tests PRIVATE
+    core
+)
+
+target_compile_features(confidence_fusion_tests PRIVATE c_std_11)
+set_target_properties(confidence_fusion_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(confidence_fusion_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME confidence_fusion_tests COMMAND confidence_fusion_tests)
