@@ -1,0 +1,39 @@
+{
+    "ROS2.distro": "jazzy",
+    "python.autoComplete.extraPaths": [
+        "/home/yan/ros2_ws/install/learning_urdf/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_topic/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_tf/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_service/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_qos/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_pkg_python/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_parameter/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_node/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_launch/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_action/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_interface/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_gazebo_harmonic/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_gazebo/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_cv/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/opt/gz_math_vendor/lib/python",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/yan/ros2_ws/install/learning_urdf/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_topic/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_tf/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_service/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_qos/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_pkg_python/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_parameter/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_node/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_launch/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_action/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_interface/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_gazebo_harmonic/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_gazebo/lib/python3.12/site-packages",
+        "/home/yan/ros2_ws/install/learning_cv/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/opt/gz_math_vendor/lib/python",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}
