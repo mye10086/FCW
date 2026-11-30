@@ -60,3 +60,23 @@ target_compile_options(sliding_average_tests PRIVATE
 )
 
 add_test(NAME sliding_average_tests COMMAND sliding_average_tests)
+
+add_executable(alarm_decision_tests
+    tests/unit/test_alarm_decision.c
+    core/alarm_decision.c
+)
+
+target_include_directories(alarm_decision_tests PRIVATE
+    core
+)
+
+target_compile_features(alarm_decision_tests PRIVATE c_std_11)
+set_target_properties(alarm_decision_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(alarm_decision_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME alarm_decision_tests COMMAND alarm_decision_tests)
