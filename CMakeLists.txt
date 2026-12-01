@@ -181,3 +181,24 @@ target_compile_options(test_radar_protocol PRIVATE
 )
 
 add_test(NAME test_radar_protocol COMMAND test_radar_protocol)
+
+add_executable(test_camera_protocol
+    tests/unit/test_camera_protocol.c
+    protocol/camera_protocol.c
+    protocol/crc8.c
+)
+
+target_include_directories(test_camera_protocol PRIVATE
+    protocol
+)
+
+target_compile_features(test_camera_protocol PRIVATE c_std_11)
+set_target_properties(test_camera_protocol PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(test_camera_protocol PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME test_camera_protocol COMMAND test_camera_protocol)
