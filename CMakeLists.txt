@@ -120,3 +120,23 @@ target_compile_options(sensor_health_tests PRIVATE
 )
 
 add_test(NAME sensor_health_tests COMMAND sensor_health_tests)
+
+add_executable(fcw_fsm_tests
+    tests/unit/test_fcw_fsm.c
+    core/fcw_fsm.c
+)
+
+target_include_directories(fcw_fsm_tests PRIVATE
+    core
+)
+
+target_compile_features(fcw_fsm_tests PRIVATE c_std_11)
+set_target_properties(fcw_fsm_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(fcw_fsm_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME fcw_fsm_tests COMMAND fcw_fsm_tests)
