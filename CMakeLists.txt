@@ -232,3 +232,23 @@ target_compile_options(fcw_task_tests PRIVATE
 )
 
 add_test(NAME fcw_task_tests COMMAND fcw_task_tests)
+
+add_executable(scheduler_tests
+    tests/unit/test_scheduler.c
+    core/scheduler.c
+)
+
+target_include_directories(scheduler_tests PRIVATE
+    core
+)
+
+target_compile_features(scheduler_tests PRIVATE c_std_11)
+set_target_properties(scheduler_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(scheduler_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME scheduler_tests COMMAND scheduler_tests)
