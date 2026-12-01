@@ -140,3 +140,44 @@ target_compile_options(fcw_fsm_tests PRIVATE
 )
 
 add_test(NAME fcw_fsm_tests COMMAND fcw_fsm_tests)
+
+add_executable(test_crc8
+    tests/unit/test_crc8.c
+    protocol/crc8.c
+)
+
+target_include_directories(test_crc8 PRIVATE
+    protocol
+)
+
+target_compile_features(test_crc8 PRIVATE c_std_11)
+set_target_properties(test_crc8 PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(test_crc8 PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME test_crc8 COMMAND test_crc8)
+
+add_executable(test_radar_protocol
+    tests/unit/test_radar_protocol.c
+    protocol/radar_protocol.c
+    protocol/crc8.c
+)
+
+target_include_directories(test_radar_protocol PRIVATE
+    protocol
+)
+
+target_compile_features(test_radar_protocol PRIVATE c_std_11)
+set_target_properties(test_radar_protocol PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(test_radar_protocol PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME test_radar_protocol COMMAND test_radar_protocol)
