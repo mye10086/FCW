@@ -202,3 +202,33 @@ target_compile_options(test_camera_protocol PRIVATE
 )
 
 add_test(NAME test_camera_protocol COMMAND test_camera_protocol)
+
+add_executable(fcw_task_tests
+    tests/unit/test_fcw_task.c
+    core/fcw_task.c
+    core/ttc.c
+    core/sliding_average.c
+    core/alarm_decision.c
+    core/confidence_fusion.c
+    core/sensor_health.c
+    core/fcw_fsm.c
+    protocol/radar_protocol.c
+    protocol/camera_protocol.c
+    protocol/crc8.c
+)
+
+target_include_directories(fcw_task_tests PRIVATE
+    core
+    protocol
+)
+
+target_compile_features(fcw_task_tests PRIVATE c_std_11)
+set_target_properties(fcw_task_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(fcw_task_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME fcw_task_tests COMMAND fcw_task_tests)
