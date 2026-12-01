@@ -100,3 +100,23 @@ target_compile_options(confidence_fusion_tests PRIVATE
 )
 
 add_test(NAME confidence_fusion_tests COMMAND confidence_fusion_tests)
+
+add_executable(sensor_health_tests
+    tests/unit/test_sensor_health.c
+    core/sensor_health.c
+)
+
+target_include_directories(sensor_health_tests PRIVATE
+    core
+)
+
+target_compile_features(sensor_health_tests PRIVATE c_std_11)
+set_target_properties(sensor_health_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(sensor_health_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME sensor_health_tests COMMAND sensor_health_tests)
