@@ -6,6 +6,7 @@
 #include "crc8.h"
 #include "fcw_task.h"
 #include "scheduler.h"
+#include "warning_output.h"
 
 #define SIMULATION_DURATION_MS 5000u
 #define SENSOR_FRAME_PERIOD_MS 50u
@@ -192,6 +193,11 @@ static void send_camera_frame(
 
 static void print_output(uint32_t now_ms, const FcwTaskOutput *output)
 {
+    const WarningOutput warning = warning_output_evaluate(
+        output->system_state,
+        output->alarm_level,
+        now_ms);
+
     printf(
         "%6lu ms | distance=%6.2f m | confidence=%3u | weight=%5.3f |",
         (unsigned long)now_ms,
@@ -206,11 +212,18 @@ static void print_output(uint32_t now_ms, const FcwTaskOutput *output)
     }
 
     printf(
-        " radar=%-7s | camera=%-7s | %-8s | %s\n",
+        " radar=%-7s | camera=%-7s | %-8s | %s",
         health_name(output->radar_health),
         health_name(output->camera_health),
         alarm_name(output->alarm_level),
         state_name(output->system_state));
+
+    printf(
+        " | LED(R=%s,Y=%s,G=%s) | buzzer=%s\n",
+        warning.red_on ? "ON" : "OFF",
+        warning.yellow_on ? "ON" : "OFF",
+        warning.green_on ? "ON" : "OFF",
+        warning.buzzer_on ? "ON" : "OFF");
 }
 
 int main(void)
@@ -259,13 +272,19 @@ int main(void)
 
         /* Execute the FCW task at 100 Hz. */
         if (fcw_scheduler_due(&scheduler, now_ms)) {
-            output = fcw_task_update(&task, now_ms);
+        output = fcw_task_update(&task, now_ms);
 
-            if (((now_ms % 500u) == 0u) ||
-                (output.alarm_level != previous_alarm) ||
-                (output.system_state != previous_state)) {
-                print_output(now_ms, &output);
-            }
+        const bool fault_flash_log =
+        (output.system_state == FCW_SENSOR_FAULT) &&
+        ((now_ms % WARNING_FAULT_FLASH_INTERVAL_MS) == 0u);
+
+        /* Show the yellow flash every 100 ms during a sensor fault. */
+        if (((now_ms % 500u) == 0u) ||
+            (output.alarm_level != previous_alarm) ||
+            (output.system_state != previous_state) ||
+            fault_flash_log) {
+            print_output(now_ms, &output);
+        }
 
             previous_alarm = output.alarm_level;
             previous_state = output.system_state;

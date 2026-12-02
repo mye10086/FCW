@@ -12,9 +12,11 @@ add_executable(fcw_demo
     core/confidence_fusion.c
     core/sensor_health.c
     core/fcw_fsm.c
+    core/warning_output.c
     protocol/radar_protocol.c
     protocol/camera_protocol.c
     protocol/crc8.c
+    
 )
 
 target_compile_features(fcw_demo PRIVATE c_std_11)
@@ -264,3 +266,22 @@ target_compile_options(scheduler_tests PRIVATE
 
 add_test(NAME scheduler_tests COMMAND scheduler_tests)
 
+add_executable(warning_output_tests
+    tests/unit/test_warning_output.c
+    core/warning_output.c
+)
+
+target_include_directories(warning_output_tests PRIVATE
+    core
+)
+
+target_compile_features(warning_output_tests PRIVATE c_std_11)
+set_target_properties(warning_output_tests PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(warning_output_tests PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+add_test(NAME warning_output_tests COMMAND warning_output_tests)
