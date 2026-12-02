@@ -4,7 +4,17 @@ project(fcw LANGUAGES C)
 
 add_executable(fcw_demo
     app/main.c
+    core/fcw_task.c
+    core/scheduler.c
     core/ttc.c
+    core/sliding_average.c
+    core/alarm_decision.c
+    core/confidence_fusion.c
+    core/sensor_health.c
+    core/fcw_fsm.c
+    protocol/radar_protocol.c
+    protocol/camera_protocol.c
+    protocol/crc8.c
 )
 
 target_compile_features(fcw_demo PRIVATE c_std_11)
@@ -17,6 +27,7 @@ target_compile_options(fcw_demo PRIVATE
 )
 target_include_directories(fcw_demo PRIVATE
     core
+    protocol
 )
 
 enable_testing()
@@ -252,3 +263,4 @@ target_compile_options(scheduler_tests PRIVATE
 )
 
 add_test(NAME scheduler_tests COMMAND scheduler_tests)
+
