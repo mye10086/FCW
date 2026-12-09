@@ -214,7 +214,9 @@ powershell -ExecutionPolicy Bypass -File ".\tools\radar_simulator.ps1" -PortName
 
 完整的导入、烧录、接线和场景复现步骤见[嵌入式构建与运行说明](embedded/README.md)。
 
-## 后续交付
+## 项目管理与收尾
 
-- 完成 FMEA 和项目横道图；
-- 整理最终报告和 5～10 页演示文稿。
+- [失效模式与影响分析（FMEA）](docs/fmea.md)：失效模式、风险评分、现有措施、证据边界和工程调试案例。
+- [项目横道图](docs/project_schedule.md)：项目里程碑、完成状态和交付清单。
+
+项目已于 **2026-12-09** 完成既定范围并收尾。

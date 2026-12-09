@@ -214,7 +214,9 @@ Both embedded projects are available under `embedded/`. They were imported into 
 
 See the [Embedded Build and Run Guide](embedded/README_EN.md) for import, flashing, wiring, and scenario-reproduction instructions.
 
-## Planned Deliverables
+## Project Management and Closure
 
-- FMEA and project schedule;
-- Final report and a 5–10 slide presentation.
+- [Failure Mode and Effects Analysis (FMEA)](docs/fmea_EN.md): failure modes, risk scores, existing controls, evidence limitations, and an engineering debugging case.
+- [Project Gantt chart](docs/project_schedule_EN.md): project milestones, completion status, and delivery checklist.
+
+The defined project scope was completed and closed on **2026-12-09**.
