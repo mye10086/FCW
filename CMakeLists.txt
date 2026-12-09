@@ -32,6 +32,36 @@ target_include_directories(fcw_demo PRIVATE
     protocol
 )
 
+add_executable(fcw_export
+    app/export_csv.c
+    core/fcw_task.c
+    core/scheduler.c
+    core/ttc.c
+    core/sliding_average.c
+    core/alarm_decision.c
+    core/confidence_fusion.c
+    core/sensor_health.c
+    core/fcw_fsm.c
+    core/warning_output.c
+    protocol/radar_protocol.c
+    protocol/camera_protocol.c
+    protocol/crc8.c
+)
+
+target_compile_features(fcw_export PRIVATE c_std_11)
+set_target_properties(fcw_export PROPERTIES C_EXTENSIONS OFF)
+
+target_compile_options(fcw_export PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+target_include_directories(fcw_export PRIVATE
+    core
+    protocol
+)
+
 enable_testing()
 
 add_executable(ttc_tests
