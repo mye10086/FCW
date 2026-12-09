@@ -6,6 +6,13 @@ A PC-simulated and embedded Forward Collision Warning (FCW) demonstration projec
 
 The system evaluates collision risk using radar distance, target closing speed, and camera confidence. It produces safe, caution, critical, and sensor-fault outputs. The hardware-independent core can be built, tested, and replayed on a PC, and can also be deployed on a Cortex-M microcontroller for demonstration.
 
+## Demonstration Video
+
+[![FCW system demonstration](docs/media/fcw_demo_cover.png)](docs/media/fcw_demo.mp4)
+
+- [Complete system demonstration, 50 seconds](docs/media/fcw_demo.mp4)
+- Individual test clips: [approaching target](docs/media/clips/approaching.mp4), [sensor loss and recovery](docs/media/clips/loss_recovery.mp4), and [camera confidence change](docs/media/clips/confidence_change.mp4).
+
 ## Implemented Features
 
 - Time To Collision (TTC) calculation;
@@ -203,4 +210,4 @@ See the [Embedded Build and Run Guide](embedded/README_EN.md) for import, flashi
 
 - System architecture diagram and detailed protocol documentation;
 - FMEA and project schedule;
-- Demonstration video and final report.
+- Final report and a 5–10 slide presentation.

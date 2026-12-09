@@ -6,6 +6,13 @@ FCW（Forward Collision Warning，前向碰撞预警）模拟与嵌入式演示�
 
 系统根据雷达距离、目标接近速度和摄像头置信度评估碰撞风险，输出安全、注意、警报和传感器故障状态。核心算法与硬件解耦，可在 PC 上独立构建、测试和回放，也可部署到 Cortex-M 微控制器进行演示。
 
+## 演示视频
+
+[![FCW 系统演示](docs/media/fcw_demo_cover.png)](docs/media/fcw_demo.mp4)
+
+- [完整系统演示，50 秒](docs/media/fcw_demo.mp4)
+- 独立测试片段：[连续接近](docs/media/clips/approaching.mp4)、[传感器丢失与恢复](docs/media/clips/loss_recovery.mp4)、[置信度变化](docs/media/clips/confidence_change.mp4)。
+
 ## 已实现功能
 
 - TTC（Time To Collision，碰撞时间）计算；
@@ -203,4 +210,4 @@ powershell -ExecutionPolicy Bypass -File ".\tools\radar_simulator.ps1" -PortName
 
 - 补充系统架构图和详细协议说明；
 - 完成 FMEA 和项目横道图；
-- 整理演示视频和最终报告。
+- 整理最终报告和 5～10 页演示文稿。
