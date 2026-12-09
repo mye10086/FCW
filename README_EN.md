@@ -51,6 +51,7 @@ fcw/
 │   ├── main.c                 # Interactive PC simulation
 │   └── export_csv.c           # Non-interactive CSV exporter
 ├── core/                      # Hardware-independent FCW modules
+├── embedded/                  # NUCLEO CubeIDE projects and reproduction guide
 ├── protocol/                  # Radar, camera, and CRC-8 protocols
 ├── tests/unit/                # Unit tests
 ├── tools/
@@ -194,11 +195,12 @@ The hardware demonstration uses:
 
 The embedded implementation uses SysTick and a time-triggered main loop without an RTOS. UART reception uses an RXNE interrupt and a 64-byte static ring buffer; frame parsing and FCW processing run in the main loop. The I²C master includes bounded waits, error cleanup, and peripheral-reset recovery.
 
-Embedded source files, wiring diagrams, and complete hardware reproduction instructions will be organised and added separately.
+Both embedded projects are available under `embedded/`. They were imported into a clean CubeIDE workspace and built with 0 errors and 0 warnings.
+
+See the [Embedded Build and Run Guide](embedded/README_EN.md) for import, flashing, wiring, and scenario-reproduction instructions.
 
 ## Planned Deliverables
 
-- F446RE and F103RB embedded projects;
-- System architecture, protocol, and pin-connection documentation;
+- System architecture diagram and detailed protocol documentation;
 - FMEA and project schedule;
 - Demonstration video and final report.

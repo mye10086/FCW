@@ -51,6 +51,7 @@ fcw/
 │   ├── main.c                 # 交互式 PC 场景仿真
 │   └── export_csv.c           # 非交互式 CSV 导出
 ├── core/                      # 与硬件无关的 FCW 核心模块
+├── embedded/                  # 两块 NUCLEO 开发板的 CubeIDE 工程及运行说明
 ├── protocol/                  # 雷达、摄像头协议和 CRC-8
 ├── tests/unit/                # 单元测试
 ├── tools/
@@ -194,11 +195,12 @@ powershell -ExecutionPolicy Bypass -File ".\tools\radar_simulator.ps1" -PortName
 
 嵌入式版本采用 SysTick 和主循环时间触发调度，不使用 RTOS。UART 使用 RXNE 中断和 64 字节静态环形缓冲区接收字节，协议解析和 FCW 运算在主循环中完成。I²C 主机包含有界等待、错误清理和外设复位恢复流程。
 
-嵌入式源码、接线图和完整复现说明将在后续单独整理进仓库。
+两个嵌入式工程已纳入 `embedded/`，并已在全新 CubeIDE 工作区中完成导入验证，均为 0 errors、0 warnings。
+
+完整的导入、烧录、接线和场景复现步骤见[嵌入式构建与运行说明](embedded/README.md)。
 
 ## 后续交付
 
-- 整理 F446RE 和 F103RB 嵌入式工程；
-- 补充系统架构图、协议说明和引脚接线表；
+- 补充系统架构图和详细协议说明；
 - 完成 FMEA 和项目横道图；
 - 整理演示视频和最终报告。
