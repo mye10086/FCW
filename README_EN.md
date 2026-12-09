@@ -13,6 +13,13 @@ The system evaluates collision risk using radar distance, target closing speed, 
 - [Complete system demonstration, 50 seconds](docs/media/fcw_demo.mp4)
 - Individual test clips: [approaching target](docs/media/clips/approaching.mp4), [sensor loss and recovery](docs/media/clips/loss_recovery.mp4), and [camera confidence change](docs/media/clips/confidence_change.mp4).
 
+## System Design
+
+[![FCW system architecture](docs/images/fcw_architecture.png)](docs/images/fcw_architecture.png)
+
+- [System architecture diagram](docs/images/fcw_architecture.png)
+- [Communication protocol specification](docs/protocol_EN.md): UART, I²C, byte formats, CRC-8, timeouts, and error recovery.
+
 ## Implemented Features
 
 - Time To Collision (TTC) calculation;
@@ -59,6 +66,7 @@ fcw/
 │   └── export_csv.c           # Non-interactive CSV exporter
 ├── core/                      # Hardware-independent FCW modules
 ├── embedded/                  # NUCLEO CubeIDE projects and reproduction guide
+├── docs/                      # Architecture, protocol specification, and demo media
 ├── protocol/                  # Radar, camera, and CRC-8 protocols
 ├── tests/unit/                # Unit tests
 ├── tools/
@@ -208,6 +216,5 @@ See the [Embedded Build and Run Guide](embedded/README_EN.md) for import, flashi
 
 ## Planned Deliverables
 
-- System architecture diagram and detailed protocol documentation;
 - FMEA and project schedule;
 - Final report and a 5–10 slide presentation.

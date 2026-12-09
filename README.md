@@ -13,6 +13,13 @@ FCW（Forward Collision Warning，前向碰撞预警）模拟与嵌入式演示�
 - [完整系统演示，50 秒](docs/media/fcw_demo.mp4)
 - 独立测试片段：[连续接近](docs/media/clips/approaching.mp4)、[传感器丢失与恢复](docs/media/clips/loss_recovery.mp4)、[置信度变化](docs/media/clips/confidence_change.mp4)。
 
+## 系统设计
+
+[![FCW 系统架构](docs/images/fcw_architecture_zh.png)](docs/images/fcw_architecture_zh.png)
+
+- [系统架构图](docs/images/fcw_architecture_zh.png)
+- [通信协议说明](docs/protocol.md)：UART、I²C、字节格式、CRC-8、超时和错误恢复。
+
 ## 已实现功能
 
 - TTC（Time To Collision，碰撞时间）计算；
@@ -59,6 +66,7 @@ fcw/
 │   └── export_csv.c           # 非交互式 CSV 导出
 ├── core/                      # 与硬件无关的 FCW 核心模块
 ├── embedded/                  # 两块 NUCLEO 开发板的 CubeIDE 工程及运行说明
+├── docs/                      # 架构图、协议说明和演示媒体
 ├── protocol/                  # 雷达、摄像头协议和 CRC-8
 ├── tests/unit/                # 单元测试
 ├── tools/
@@ -208,6 +216,5 @@ powershell -ExecutionPolicy Bypass -File ".\tools\radar_simulator.ps1" -PortName
 
 ## 后续交付
 
-- 补充系统架构图和详细协议说明；
 - 完成 FMEA 和项目横道图；
 - 整理最终报告和 5～10 页演示文稿。
