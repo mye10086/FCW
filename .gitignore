@@ -3,3 +3,8 @@ build/
 
 # Object files
 *.o
+# Embedded build artifacts and local IDE settings
+embedded/**/Debug/
+embedded/**/Release/
+embedded/**/.settings/
+*.launch
