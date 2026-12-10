@@ -208,6 +208,10 @@ powershell -ExecutionPolicy Bypass -File ".\tools\radar_simulator.ps1" -PortName
 - NUCLEO-F103RB：摄像头报文模拟器；
 - CP2102N：PC 雷达模拟器与主控制器之间的 USB 转 UART 接口。
 
+[![FCW 硬件接线俯视图](docs/images/fcw_hardware_setup.jpg)](docs/images/fcw_hardware_setup.jpg)
+
+图中左侧为 F446RE 主控制器，右侧为 F103RB 摄像头模拟器，左上方为 CP2102N，下方为 LED、蜂鸣器和 I²C 上拉接线。
+
 嵌入式版本采用 SysTick 和主循环时间触发调度，不使用 RTOS。UART 使用 RXNE 中断和 64 字节静态环形缓冲区接收字节，协议解析和 FCW 运算在主循环中完成。I²C 主机包含有界等待、错误清理和外设复位恢复流程。
 
 两个嵌入式工程已纳入 `embedded/`，并已在全新 CubeIDE 工作区中完成导入验证，均为 0 errors、0 warnings。
@@ -216,6 +220,7 @@ powershell -ExecutionPolicy Bypass -File ".\tools\radar_simulator.ps1" -PortName
 
 ## 项目管理与收尾
 
+- [最终项目报告](docs/final_report.md)：需求、设计、实现、测试、硬件验证、调试案例、风险和结论。
 - [失效模式与影响分析（FMEA）](docs/fmea.md)：失效模式、风险评分、现有措施、证据边界和工程调试案例。
 - [项目横道图](docs/project_schedule.md)：项目里程碑、完成状态和交付清单。
 

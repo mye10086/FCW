@@ -208,6 +208,10 @@ The hardware demonstration uses:
 - NUCLEO-F103RB as the camera frame simulator;
 - CP2102N as the USB-to-UART interface between the PC radar simulator and the main controller.
 
+[![FCW hardware setup — top view](docs/images/fcw_hardware_setup.jpg)](docs/images/fcw_hardware_setup.jpg)
+
+The left board is the F446RE main controller, the right board is the F103RB camera simulator, the CP2102N is at the upper left, and the breadboard contains the LEDs, buzzer, and I²C pull-up wiring.
+
 The embedded implementation uses SysTick and a time-triggered main loop without an RTOS. UART reception uses an RXNE interrupt and a 64-byte static ring buffer; frame parsing and FCW processing run in the main loop. The I²C master includes bounded waits, error cleanup, and peripheral-reset recovery.
 
 Both embedded projects are available under `embedded/`. They were imported into a clean CubeIDE workspace and built with 0 errors and 0 warnings.
@@ -216,6 +220,7 @@ See the [Embedded Build and Run Guide](embedded/README_EN.md) for import, flashi
 
 ## Project Management and Closure
 
+- [Final project report](docs/final_report_EN.md): requirements, design, implementation, testing, hardware verification, debugging case, risks, and conclusion.
 - [Failure Mode and Effects Analysis (FMEA)](docs/fmea_EN.md): failure modes, risk scores, existing controls, evidence limitations, and an engineering debugging case.
 - [Project Gantt chart](docs/project_schedule_EN.md): project milestones, completion status, and delivery checklist.
 
